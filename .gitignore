@@ -1,0 +1,46 @@
+# 环境变量与 API Key
+.env
+.env.*
+!.env.example
+*.key
+
+# 上传文件/日志（可能含真实数据）
+uploads/
+upload/
+temp/
+*.log
+server.log
+server/*.log
+
+# 测试图片与真实单据样例（可能含商业数据）
+TestImage/
+*.pdf
+*.xlsx
+*.xls
+
+# 模型文件（体积大，建议用 Git LFS 或外链下载）
+PP-OCRv4_mobile_rec_infer/
+inference/
+server/inference/
+llmModel/
+*.pdiparams
+*.pdmodel
+*.tar
+.msc
+.mv
+
+# 依赖与缓存
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+node_modules/
+dist/
+build/
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

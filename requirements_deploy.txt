@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+dashscope
+python-dotenv
+# paddlepaddle-gpu and paddleocr will be installed manually in Dockerfile to match CUDA version
+opencv-python-headless
+numpy
+requests
+Pillow

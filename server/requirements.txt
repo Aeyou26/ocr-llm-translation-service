@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+dashscope
+python-dotenv
+# paddlepaddle # Not supported on Python 3.14
+# paddleocr    # Not supported on Python 3.14
+opencv-python
+numpy
+requests
+Pillow

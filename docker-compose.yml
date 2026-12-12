@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: xwd-backend
+    restart: always
+    volumes:
+      - ./server/uploads:/app/server/uploads
+      # Mount inference models if you want to update them without rebuilding
+      # - ./server/inference:/app/server/inference
+    env_file:
+      - .env
+    environment:
+      - PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - xwd-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: xwd-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - xwd-network
+
+networks:
+  xwd-network:
+    driver: bridge
